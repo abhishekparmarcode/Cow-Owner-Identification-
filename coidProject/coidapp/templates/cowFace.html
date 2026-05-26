@@ -1,0 +1,14 @@
+{% extends "master.html" %}
+{% block title %}Sccaner{% endblock %}
+{% block content %}
+{% block cowFaceactive %}active{% endblock %}
+<h1>Cow Identification</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form }}
+    <button type="submit">Identify</button>
+</form>
+
+<h2>{{ result }}</h2>
+{% endblock %}
